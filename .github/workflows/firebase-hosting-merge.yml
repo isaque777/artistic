@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci && npm run build
+      - run: npm ci && npm run build -- --configuration production
       - uses: FirebaseExtended/action-hosting-deploy@v0
         continue-on-error: true
         with:
