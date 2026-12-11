@@ -1,0 +1,20 @@
+/*
+ * Layout, typography and components come from @isaque777/metallandmodel/site (SITE_STYLES),
+ * colors come from Dashboard > Tenant > Preferences. Keep only site specific tweaks here.
+ */
+
+/* Shown by tenant-resolver.ts when the address is not linked to a tenant. */
+.artistic-error {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  font: 400 16px/1.6 'Inter', system-ui, sans-serif;
+  background: #0d0d0f;
+  color: #c9c9d1;
+}
+.artistic-error h1 { margin: 0; font: 600 32px/1.2 'Oswald', Impact, sans-serif; color: #fff; letter-spacing: .02em; }
+.artistic-error p { margin: 0; }
+.artistic-error code { color: #8a8a95; }
