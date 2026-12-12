@@ -136,14 +136,16 @@ export function renderStartupError(error: unknown, doc: Document = document): vo
   doc.documentElement.lang = lang;
   doc.title = text.title;
   const main = doc.createElement('main');
-  main.className = 'artistic-error';
+  main.className = 'ml-page artistic-error';
   const h1 = doc.createElement('h1');
+  h1.className = 'ml-section__title';
   h1.textContent = text.title;
   const p = doc.createElement('p');
   p.textContent = text.body;
   main.append(h1, p);
   if (unknown) {
     const code = doc.createElement('code');
+    code.className = 'ml-muted';
     code.textContent = (error as UnknownSiteError).siteUrl;
     main.append(code);
   }

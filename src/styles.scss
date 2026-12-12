@@ -1,9 +1,20 @@
 /*
  * Layout, typography and components come from @isaque777/metallandmodel/site (SITE_STYLES),
- * colors come from Dashboard > Tenant > Preferences. Keep only site specific tweaks here.
+ * colors come from Dashboard > Tenant > Preferences > Colors: the 10 tokens --ml-background, --ml-surface,
+ * --ml-text, --ml-text-muted, --ml-heading, --ml-primary, --ml-on-primary, --ml-border, --ml-header-background,
+ * --ml-header-text (set on <html> by SiteSettingsService). Use the shared classes (ml-page, ml-header, ml-nav,
+ * ml-footer, ml-section, ml-section__title, ml-card, ml-card__title, ml-card__text, ml-btn, ml-btn--primary,
+ * ml-link, ml-muted, ml-avatar) and only these variables here. Keep only site specific tweaks.
  */
 
-/* Shown by tenant-resolver.ts when the address is not linked to a tenant. */
+/* Shown by tenant-resolver.ts before Angular (and the tenant colors) are loaded: library dark defaults. */
+:root {
+  --ml-background: #0d0d0f;
+  --ml-text: #c9c9d1;
+  --ml-text-muted: #8a8a95;
+  --ml-heading: #ffffff;
+}
+
 .artistic-error {
   min-height: 100vh;
   display: grid;
@@ -12,9 +23,9 @@
   padding: 24px;
   text-align: center;
   font: 400 16px/1.6 'Inter', system-ui, sans-serif;
-  background: #0d0d0f;
-  color: #c9c9d1;
+  background: var(--ml-background);
+  color: var(--ml-text);
 }
-.artistic-error h1 { margin: 0; font: 600 32px/1.2 'Oswald', Impact, sans-serif; color: #fff; letter-spacing: .02em; }
+.artistic-error .ml-section__title { margin: 0; font: 600 32px/1.2 'Oswald', Impact, sans-serif; color: var(--ml-heading); letter-spacing: .02em; }
 .artistic-error p { margin: 0; }
-.artistic-error code { color: #8a8a95; }
+.artistic-error .ml-muted { color: var(--ml-text-muted); }
